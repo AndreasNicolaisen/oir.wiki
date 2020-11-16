@@ -1,0 +1,13 @@
+* OTP Design Principle Notes
+** Supervision
+   - Workers do the work
+   - Supervisors keep workers alive (by restarting them)
+     - Restart strategies
+     - Child-restart mode
+     - Self-termination
+   - Supervisors are arranged in a hieriachy for fault-tolerance
+** Behaviours
+   - Generalizing patterns
+   - Seperating generic code from specific code (via callbacks)
+** Proc
+   - Information about a process' (system) state must be available to other processes
