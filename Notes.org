@@ -1,11 +1,21 @@
 * OTP Design Principle Notes
 ** Supervision
    - Workers do the work
+     The workers handle the business- logic and -data. And they communicate with
+     different parts of the system (both internally with other workers and
+     externally).
+
    - Supervisors keep workers alive (by restarting them)
+     The supervisors moniters the workers status as well as sub-ordinate
+     supervisors, and handle the integrity of the system when workers crash.
+
      - Restart strategies
      - Child-restart mode
      - Self-termination
-   - Supervisors are arranged in a hieriachy for fault-tolerance
+       
+   - Supervisors are arranged in a hierachy for fault-tolerance
+     They're arranged in hierachies that reflect the interdependencies of the
+     application. 
 ** Behaviours
    - Generalizing patterns
    - Seperating generic code from specific code (via callbacks)
