@@ -30,6 +30,7 @@
      superviser would need this information in order to handle the situation
      correctly.
 
+* Code sketch
 ```rust
 
 trait Actor {
