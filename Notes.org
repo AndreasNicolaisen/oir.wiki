@@ -30,4 +30,93 @@
      superviser would need this information in order to handle the situation
      correctly.
 
+```rust
 
+trait Actor {
+    ...
+}
+
+trait GenServerInst {
+    fn on_message(self) ...
+}
+
+struct GenServer<T> {
+    inner: T
+}
+
+struct Runtime {
+    proc_ids: RwLock<HashMap<ProcId, Mailbox>>
+}
+
+trait Message: SystemMessage {
+    // ..
+}
+
+struct Mailbox<T: Message>;
+
+impl<T: GenServerInst + Copy> Actor for GenServer<T> {
+
+    fn on_message(self) {
+        let prev_state = self.inner;
+        match self.inner.on_message() {
+            Ok(mresp) => {
+                match mresp {
+                    Some(Reply(..)) => ...,
+                    Some(Shutdown(..)) => ...,
+                    Nothing => {},
+                }
+            },
+            Err(msg) =>
+                self.inner = prev_state;
+                if let Some(parent) = self.parent {
+                    parent.send(ImDyingHere);
+                }
+        }
+    }
+
+    fn on_shutdown(self) {
+        self.inner.shutdown();
+        self.actually_shutdown();
+    }
+}
+
+struct Ping {
+    pings: usize
+}
+
+impl GenServerInst {
+    fn on_message(&mut self, msg, sender) -> Result<()> {
+        self.pings += 1;
+        sender.send(Pong);
+    }
+}
+
+struct Supervisor {
+    children: Vec<Mailbox>,
+}
+
+impl Actor for Supervisor {
+    fn on_message(self, msg, sender) {
+        if self.is_my_child(sender) {
+            match msg {
+                Shutdown(reason: Shutdown) => {},
+                // Died
+                Shutdown(..) => {
+                    match self.strategy {
+                        AllForOne => {
+                            self.restart_children();
+                        },
+                        OneFOrOne => {
+                            self.r
+                        }
+                    }
+                }
+            }
+        } else if self.is_my_parent(sender) {
+            // ...
+        } else {
+            // Why though
+        }
+    }
+}
+```
