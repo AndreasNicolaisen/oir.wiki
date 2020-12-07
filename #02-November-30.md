@@ -8,3 +8,5 @@
 - Linked/monitoring and starting on implementing supervisors
 - Possibly work on abstracting some of the plumbing currently in place (currently channels are manually created)
 
+### What we talked about:
+- We cleared up what the term "asynchronous exception" covers, and how they could be meaningfully implemented.
