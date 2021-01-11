@@ -5,3 +5,6 @@
 ### This week we plan to work on:
 - Complete a draft of the `Background & Analysis` section.
 - Finish the example.
+
+### What we talked about:
+- We should focus on the hard parts of the report first
